@@ -276,3 +276,26 @@ mplad_scaler.pkl
 
 Feature File:
 mplad_model_features.pkl
+
+
+## Project Resources
+
+- [Project Presentation](./SIH%20Presentation%20ppt.ppt)
+- [Project Demo Video](./sih%20video%20(1).mp4)
+- [Project Documentation](./project%20pdf.pdf)
+
+## Future Improvements
+
+- Cloud deployment for public access.
+- Improved anomaly detection techniques.
+- Advanced explainable AI integration.
+- Historical allocation trend analysis.
+- Interactive geographical risk visualization.
+
+## Developed For
+
+Smart India Hackathon (SIH) 2026
+
+## Author
+
+Mayank Singh
