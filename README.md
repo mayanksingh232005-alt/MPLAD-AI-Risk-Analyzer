@@ -172,3 +172,24 @@ The repository also contains the project presentation, documentation, demonstrat
 **Mayank Singh**
 
 GitHub: https://github.com/mayanksingh232005-alt
+
+
+---
+
+## Application Screenshots
+
+### Homepage
+![MPLAD AI Risk Analyzer Homepage](Homepage.png)
+
+### Dataset Overview
+![Dataset Overview](dataset.png)
+
+### Analysis Results
+![Analysis Results](results.png)
+
+---
+
+## Live Demo
+
+[Launch MPLAD AI Risk Analyzer](https://mplad-ai-risk-analyzer-f4aib8gt9nsaam9wmuh5jg.streamlit.app)
+
