@@ -1,301 +1,174 @@
 # MPLAD AI Risk Analyzer
 
-AI-powered anomaly detection and risk analysis system for MPLAD allocation records.
+An ML-powered anomaly detection system designed to analyze MPLAD fund allocation patterns, identify statistically unusual records, and support data-driven review.
 
-## Objective
+<p align="center">
 
-The MPLAD AI Risk Analyzer identifies unusual patterns in MPLAD allocation data and generates an easy-to-understand risk score for further review.
+**Live Demo:** https://mplad-ai-risk-analyzer-f4aib8gt9nsaam9wmuh5jg.streamlit.app
 
-Note: An anomaly indicates an unusual statistical pattern. It does not automatically mean fraud or wrongdoing.
+**GitHub Repository:** https://github.com/mayanksingh232005-alt/MPLAD-AI-Risk-Analyzer
 
-## Features
+</p>
 
-- Excel / CSV dataset upload
-- Automatic data cleaning
-- Machine Learning based anomaly detection
-- Risk Score from 0–100
-- Low / Medium / High Risk classification
-- Risk distribution analysis
-- High-risk record identification
-- Complete analysis table
-- CSV report download
+## Overview
 
-## Technology Stack
+The MPLAD AI Risk Analyzer uses machine learning to examine fund allocation records and flag unusual statistical patterns.
 
-Language:
-Python 3.14
+It converts model outputs into easy-to-understand risk scores and risk categories, helping users identify records that may require further examination.
 
-Frontend / Web Application:
-Streamlit 1.62.0
+**Important:** An anomaly is a statistical observation, not proof of fraud, corruption, or wrongdoing. All flagged records require human verification.
 
-Data Processing:
-Pandas
-NumPy
+## Key Features
 
-Machine Learning:
-Scikit-learn
+- Upload allocation datasets in Excel or CSV format.
+- Automatic data cleaning and preprocessing.
+- Machine learning-based anomaly detection.
+- Risk scoring on a 0–100 scale.
+- Low, Medium, and High risk classification.
+- Risk distribution visualization.
+- Identification of unusual allocation records.
+- Complete analysis table.
+- Downloadable CSV analysis report.
 
-Model Loading:
-Joblib
+## Machine Learning Approach
 
-Input File Support:
-XLSX
-XLS
-CSV
+The project uses **Isolation Forest**, an unsupervised machine learning algorithm for anomaly detection.
 
-Web Server:
-Streamlit
+### Model Configuration
 
-## Libraries
+| Parameter | Value |
+|---|---|
+| Algorithm | Isolation Forest |
+| Number of estimators | 200 |
+| Contamination | 0.10 |
+| Random state | 42 |
+| Scaling | StandardScaler |
 
-streamlit
-pandas
-numpy
-scikit-learn
-joblib
-openpyxl
-python-calamine
+### Features Used
 
-## AI Model
-
-Model Type:
-Machine Learning based Unsupervised Anomaly Detection
-
-Trained Model Files:
-
-mplad_anomaly_model.pkl
-mplad_scaler.pkl
-mplad_model_features.pkl
-
-The trained model, scaler and feature list are loaded by the application during runtime.
-
-## Project Structure
-
-MPLAD_AI_Prototype/
-│
-├── app.py
-├── mplad_anomaly_model.pkl
-├── mplad_scaler.pkl
-├── mplad_model_features.pkl
-├── Allocated Limit for Honble MPs.xlsx
-└── README.md
-
-## Project Workflow
-
-Upload Dataset
-       ↓
-Read Excel / CSV
-       ↓
-Data Cleaning
-       ↓
-Column Validation
-       ↓
-Feature Preparation
-       ↓
-Categorical Encoding
-       ↓
-Feature Scaling
-       ↓
-ML Anomaly Detection
-       ↓
-Anomaly Prediction
-       ↓
-Risk Score 0–100
-       ↓
-Risk Classification
-       ↓
-High-Risk Record Review
-       ↓
-CSV Report Export
-
-## Data Processing
-
-The application performs the following steps:
-
-1. Reads Excel or CSV data.
-2. Removes unnecessary unnamed columns.
-3. Cleans column names.
-4. Removes the Grand Total row.
-5. Cleans allocated amount values.
-6. Handles missing numeric values.
-7. Prepares model features.
-8. Encodes categorical variables.
-9. Scales the input data.
-10. Sends the processed data to the trained ML model.
-
-## Model Features
-
-Categorical Features:
-
+**Categorical features**
 - State
 - Elected/Nominated
 
-Numerical Features:
-
+**Numerical features**
 - Allocated Amount
-- Term_Start_Year
-- Term_End_Year
+- Term Start Year
+- Term End Year
 
-## Anomaly Detection
+### Risk Classification
 
-The model generates an anomaly prediction:
+| Risk Score | Risk Level |
+|---|---|
+| 0–39 | Low Risk |
+| 40–69 | Medium Risk |
+| 70–100 | High Risk |
 
--1 = Anomaly / Unusual Record
+The model's anomaly prediction is mapped as:
+- `-1` – Anomaly / Unusual Record
+- `1` – Normal Record
 
-1 = Normal Record
+## Project Workflow
 
-The anomaly result is further converted into a Risk Score between 0 and 100.
+1. Upload the dataset.
+2. Read Excel or CSV data.
+3. Clean and validate the records.
+4. Prepare numerical and categorical features.
+5. Encode categorical variables.
+6. Scale model inputs.
+7. Apply the trained Isolation Forest model.
+8. Identify unusual records.
+9. Generate risk scores and classifications.
+10. Display results and export the analysis report.
 
-## Risk Classification
+## Technology Stack
 
-0–39   = Low Risk
+- **Programming Language:** Python
+- **Web Framework:** Streamlit
+- **Data Processing:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn
+- **Model Serialization:** Joblib
+- **Dataset Support:** Excel and CSV
+- **Deployment:** Streamlit Community Cloud
 
-40–69  = Medium Risk
+## Project Structure
 
-70–100 = High Risk
+```text
+MPLAD-AI-Risk-Analyzer/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── Allocated Limit for Honble MPs.xlsx
+├── mplad_anomaly_model.pkl
+├── mplad_scaler.pkl
+├── mplad_model_features.pkl
+│
+├── colabnotebookcode.ipynb
+├── SIH Presentation ppt.ppt
+├── project pdf.pdf
+└── sih video (1).mp4
+```
 
-## Application Dashboard
+## Run Locally
 
-The dashboard provides:
+### 1. Clone the repository
 
-- Total Records
-- Normal Records
-- Anomalies
-- Anomaly Percentage
-- Risk Distribution
-- High-Risk Records
-- Complete Analysis Table
-- Downloadable CSV Report
+```bash
+git clone https://github.com/mayanksingh232005-alt/MPLAD-AI-Risk-Analyzer.git
+```
 
-## Input
+### 2. Navigate to the project directory
 
-Supported file formats:
+```bash
+cd MPLAD-AI-Risk-Analyzer
+```
 
-.xlsx
-.xls
-.csv
+### 3. Install dependencies
 
-Example dataset:
+```bash
+pip install -r requirements.txt
+```
 
-Allocated Limit for Honble MPs.xlsx
+### 4. Run the Streamlit application
 
-## Output
+```bash
+streamlit run app.py
+```
 
-The application generates:
+The application will open in your browser at:
 
-MPLAD_AI_Risk_Analysis.csv
-
-The output contains the analyzed records along with anomaly and risk information.
-
-## Installation
-
-Open Command Prompt in the project folder.
-
-Run:
-
-py -m pip install streamlit pandas numpy scikit-learn joblib openpyxl python-calamine
-
-## Run the Application
-
-Open Command Prompt and navigate to the project folder:
-
-cd "C:\Users\user\Downloads\MPLAD_AI_Prototype"
-
-Then run:
-
-py -m streamlit run app.py
-
-The application will start on:
-
+```text
 http://localhost:8501
+```
 
-Open the above address in a web browser.
+## Live Application
 
-## How the System Works
+Try the deployed application:
 
-The user uploads an MPLAD allocation dataset.
-
-The application cleans and validates the data.
-
-Required features are prepared and transformed into a format suitable for the ML model.
-
-The trained anomaly-detection model analyzes every record.
-
-Unusual records receive an anomaly flag and higher risk score.
-
-The dashboard displays the overall risk analysis and high-risk records.
-
-The final analysis can be downloaded as a CSV report.
-
-## Project Purpose
-
-The main purpose of this project is to provide an AI-assisted screening system that helps identify unusual MPLAD allocation patterns quickly and supports further human review.
-
-## Important Note
-
-This application is a risk-screening and anomaly-detection system.
-
-An anomaly does not automatically indicate fraud, corruption or illegal activity.
-
-All flagged records should be reviewed and verified by authorized personnel before any administrative or investigative action is taken.
-
-## Project Summary
-
-Project Name:
-MPLAD AI Risk Analyzer
-
-Domain:
-AI / Machine Learning / Data Analytics
-
-Language:
-Python 3.14
-
-Framework:
-Streamlit 1.62.0
-
-ML:
-Unsupervised Anomaly Detection
-
-Input:
-MPLAD Allocation Dataset
-
-Output:
-Anomaly Detection + Risk Score + Risk Level
-
-Deployment:
-Localhost using Streamlit
-
-Main Application:
-app.py
-
-Model:
-mplad_anomaly_model.pkl
-
-Scaler:
-mplad_scaler.pkl
-
-Feature File:
-mplad_model_features.pkl
-
+https://mplad-ai-risk-analyzer-f4aib8gt9nsaam9wmuh5jg.streamlit.app
 
 ## Project Resources
 
-- [Project Presentation](./SIH%20Presentation%20ppt.ppt)
-- [Project Demo Video](./sih%20video%20(1).mp4)
-- [Project Documentation](./project%20pdf.pdf)
+- **Source Code:** https://github.com/mayanksingh232005-alt/MPLAD-AI-Risk-Analyzer
+- **Live Demo:** https://mplad-ai-risk-analyzer-f4aib8gt9nsaam9wmuh5jg.streamlit.app
+
+The repository also contains the project presentation, documentation, demonstration video, and model training notebook.
 
 ## Future Improvements
 
-- Cloud deployment for public access.
-- Improved anomaly detection techniques.
-- Advanced explainable AI integration.
+- Explainable AI for understanding why a record is flagged.
 - Historical allocation trend analysis.
 - Interactive geographical risk visualization.
+- Improved anomaly detection and model evaluation.
+- More detailed record-level insights.
 
 ## Developed For
 
-Smart India Hackathon (SIH) 2026
+**Smart India Hackathon (SIH) 2026**
 
 ## Author
 
-Mayank Singh
+**Mayank Singh**
+
+GitHub: https://github.com/mayanksingh232005-alt
